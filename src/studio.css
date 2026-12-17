@@ -1,0 +1,269 @@
+main,
+.ks,
+.card,
+.opportunity-card {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ks {
+  margin-block: 1rem;
+  text-align: left;
+}
+.ks summary,
+.ks-row,
+.ks-bell {
+  cursor: pointer;
+  color: #70471c;
+  font-weight: 600;
+}
+.ks-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  margin-block: 0.7rem;
+  text-decoration: none;
+}
+.ks-row:hover,
+.ks-row:focus-visible {
+  background: #faefd9;
+}
+.ks label,
+.ks input,
+.ks select,
+.ks textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.ks input,
+.ks textarea,
+.ks select {
+  padding: 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid #ad9067;
+  background: white;
+  margin-block: 0.35rem 0.8rem;
+}
+.ks progress {
+  width: 100%;
+  accent-color: #88551e;
+}
+.ks-history {
+  list-style: none;
+  border-left: 2px solid var(--primary);
+  padding-left: 1rem;
+}
+.ks-history li {
+  margin: 1rem 0;
+}
+.ks-history li:last-child {
+  color: #714212;
+}
+.ks-bell {
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.ks section {
+  margin-block: 2rem;
+}
+.ks-story {
+  white-space: pre-wrap;
+  border-left: 3px solid var(--primary);
+  padding-inline: 1rem;
+}
+.dashboard-shortcuts,
+.actions-row,
+.opportunity-topline {
+  flex-wrap: wrap;
+}
+#board {
+  scroll-margin-top: 6rem;
+}
+.ks .btn-primary,
+.btn.btn-primary {
+  background: #84551c;
+  color: white;
+  border-color: #84551c;
+}
+.card:has(.ks) {
+  align-self: start;
+}
+.ks form {
+  margin-top: 1rem;
+}
+@media (max-width: 650px) {
+  .ks-row,
+  .opportunity-topline {
+    flex-direction: column;
+  }
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ks .btn {
+    white-space: normal;
+  }
+  .ks-bell {
+    margin-left: auto;
+  }
+}
+.dashboard .dashboard-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+@media (min-width: 740px) {
+  .dashboard .dashboard-metrics:has(article:nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dashboard .dashboard-metrics:not(:has(article:nth-child(6))) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .dashboard .dashboard-metrics article {
+    padding: 0.6rem 0.8rem;
+  }
+  .dashboard .dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .dashboard .dashboard-shortcuts .btn {
+    white-space: normal;
+    padding: 0.55rem;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+  .ks .btn {
+    width: 100%;
+  }
+}
+
+/* Keyboard, narrow screens and form controls */
+.ks-bell,
+.hamburger {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.ks-bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.site-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.site-nav.active {
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+}
+:focus-visible {
+  outline: 3px solid #754515;
+  outline-offset: 3px;
+}
+.dashboard .container > .discovery-search {
+  display: block;
+  margin: 1.2rem 0;
+}
+.dashboard .container > .discovery-search input {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #95734b;
+  border-radius: 0.65rem;
+  background: white;
+  margin-top: 0.35rem;
+}
+.form input,
+.form select,
+.form textarea,
+.ks input,
+.ks textarea,
+.ks select {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1rem;
+  border-color: #94714c;
+}
+.site-nav a,
+.nav-link,
+.btn-outline,
+.card-region,
+.dashboard-metrics strong {
+  color: #78470f;
+}
+@media (min-width: 961px) {
+  .dashboard .dashboard-shortcuts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: stretch;
+  }
+  .dashboard-shortcuts .btn {
+    white-space: normal;
+    text-align: center;
+    padding: 0.62rem 0.5rem;
+    font-size: 0.93rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .header-inner {
+    gap: 0.25rem;
+  }
+  .brand-name {
+    font-size: 1.23rem;
+  }
+  .site-header .brand {
+    gap: 0.3rem;
+  }
+  .header-join {
+    padding: 0.45rem 0.65rem;
+  }
+  .btn {
+    white-space: normal;
+  }
+  .dashboard .dashboard-shortcuts .btn {
+    min-width: 0;
+  }
+}
+
+.status-pill[data-state='Rejected'],
+.status-pill[data-state='Cancelled'],
+.status-pill[data-state='Declined'] {
+  background: #fae7e1;
+  color: #812e22;
+}
+.status-pill[data-state='Pending'],
+.status-pill[data-state='Revision Requested'] {
+  background: #f8edd6;
+  color: #70400c;
+}
+.ks-date {
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+  .dashboard .dashboard-shortcuts {
+    align-items: stretch;
+  }
+  .dashboard .dashboard-shortcuts .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dashboard .dashboard-shortcuts .btn:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
