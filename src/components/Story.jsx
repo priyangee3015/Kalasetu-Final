@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { languages } from '../languages'
+const hostedDemo =
+  typeof window !== 'undefined' &&
+  window.location.hostname.endsWith('.vercel.app')
 async function request(data) {
   let response
   try {
@@ -124,14 +127,20 @@ export function Editor({ form, setForm }) {
           onChange={(e) => change('story', e.target.value)}
         />
       </label>
-      <button
-        type="button"
-        className="btn btn-outline"
-        disabled={busy || !form.story?.trim()}
-        onClick={improve}
-      >
-        {busy ? 'Editing…' : 'Improve my story'}
-      </button>
+      {hostedDemo ? (
+        <p className="muted">
+          Write and save your own story. AI editing is off in the public demo.
+        </p>
+      ) : (
+        <button
+          type="button"
+          className="btn btn-outline"
+          disabled={busy || !form.story?.trim()}
+          onClick={improve}
+        >
+          {busy ? 'Editing…' : 'Improve my story'}
+        </button>
+      )}
       {error && <p role="alert">{error} Your text is intact.</p>}
       {draft && (
         <>
@@ -192,25 +201,33 @@ export function Story({ craft }) {
     <section className="ks">
       <h2>{craft.storyTitle || 'The craft story'}</h2>
       <p className="ks-story">{translation || story}</p>
-      <Language
-        value={language}
-        disabled={busy}
-        onChange={(v) => {
-          set(v)
-          show('')
-          fail('')
-        }}
-      />
-      <div className="actions-row">
-        <button className="btn btn-outline" disabled={busy} onClick={translate}>
-          {busy ? 'Translating…' : 'Translate story'}
-        </button>
-        {translation && (
-          <button className="btn btn-outline" onClick={() => show('')}>
-            View original
-          </button>
-        )}
-      </div>
+      {!hostedDemo && (
+        <>
+          <Language
+            value={language}
+            disabled={busy}
+            onChange={(v) => {
+              set(v)
+              show('')
+              fail('')
+            }}
+          />
+          <div className="actions-row">
+            <button
+              className="btn btn-outline"
+              disabled={busy}
+              onClick={translate}
+            >
+              {busy ? 'Translating…' : 'Translate story'}
+            </button>
+            {translation && (
+              <button className="btn btn-outline" onClick={() => show('')}>
+                View original
+              </button>
+            )}
+          </div>
+        </>
+      )}
       {error && <p role="alert">{error}</p>}
     </section>
   )
