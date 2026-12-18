@@ -1,5 +1,5 @@
 import { sampleCrafts } from './sampleData'
-const STORAGE_KEY = 'kalasetu-marketplace-v3'
+export const STORAGE_KEY = 'kalasetu-marketplace-v3'
 const freshData = () => ({
   crafts: structuredClone(
     sampleCrafts.map((craft) => ({

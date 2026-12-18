@@ -183,6 +183,7 @@ try {
   await p.locator('.hamburger').click()
   await p.getByRole('link', { name: 'My Profile' }).click()
   await p.waitForURL(origin + '/profile')
+  await p.getByRole('heading', { name: 'Edit Profile', exact: true }).waitFor()
   await logout()
   await go('/artisan')
   await p.waitForURL(origin + '/login')

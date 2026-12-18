@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SessionContext } from './sessionContext'
 
 const SESSION_KEY = 'kalasetu-demo-session'
@@ -38,6 +38,33 @@ function writeDemoSession(value) {
 
 export function SessionProvider({ children }) {
   const [session, setSession] = useState(readDemoSession)
+  const [revision, setRevision] = useState(0)
+  useEffect(() => {
+    function refresh(event) {
+      if (
+        event.type === 'storage' &&
+        event.key !== null &&
+        event.key !== SESSION_KEY
+      )
+        return
+      if (event.type === 'pageshow' && !event.persisted) return
+      const latest = readDemoSession()
+      if (
+        latest?.user.id !== session?.user.id ||
+        latest?.role !== session?.role
+      ) {
+        // Do not carry a previous account's open forms into another session.
+        setRevision((n) => n + 1)
+      }
+      setSession(latest)
+    }
+    window.addEventListener('storage', refresh)
+    window.addEventListener('pageshow', refresh)
+    return () => {
+      window.removeEventListener('storage', refresh)
+      window.removeEventListener('pageshow', refresh)
+    }
+  }, [session])
   const value = useMemo(
     () => ({
       session,
@@ -78,6 +105,8 @@ export function SessionProvider({ children }) {
   )
 
   return (
-    <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
+    <SessionContext.Provider key={revision} value={value}>
+      {children}
+    </SessionContext.Provider>
   )
 }

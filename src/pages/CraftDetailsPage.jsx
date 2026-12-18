@@ -24,19 +24,16 @@ export default function CraftDetailsPage() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   useEffect(() => {
-    if (craft) {
-      const visitKey = `kalasetu-view-${userId}-${id}`
-      if (!sessionStorage.getItem(visitKey)) {
-        sessionStorage.setItem(visitKey, '1')
-        dispatch(
-          recordView({
-            craftId: id,
-            visitorId: userId,
-            visitKey: `${userId}:${id}`,
-          }),
-        )
-      }
-    }
+    // The reducer already deduplicates visits by craft and visitor. Reading a
+    // listing must also work when the browser denies sessionStorage access.
+    if (craft)
+      dispatch(
+        recordView({
+          craftId: id,
+          visitorId: userId,
+          visitKey: `${userId}:${id}`,
+        }),
+      )
   }, [craft, dispatch, id, userId])
 
   if (!craft) {

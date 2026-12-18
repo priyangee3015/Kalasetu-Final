@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigationType, useSearchParams } from 'react-router-dom'
 import CraftCards from './CraftCards'
 import {
   toggleFavorite,
@@ -20,8 +20,15 @@ export default function CraftDiscovery({
     useSelector((state) => state.marketplace.favoritesByUser[userId]) || []
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
-  const [query, setQuery] = useState('')
-  const [sort, setSort] = useState('featured')
+  const query = searchParams.get('search') || ''
+  const searchField = useRef(null)
+  const navigation = useNavigationType()
+  // Typing replaces the current entry asynchronously. Never overwrite newer
+  // keystrokes with an earlier URL while React Router is still navigating.
+  useEffect(() => {
+    if (navigation !== 'REPLACE') searchField.current.value = query
+  }, [navigation, query])
+  const sort = searchParams.get('sort') || 'featured'
   const category = searchParams.get('category') || 'all'
   const hasPrices = crafts.some((craft) => Number.isFinite(craft.priceMin))
   const effectiveSort =
@@ -67,10 +74,10 @@ export default function CraftDiscovery({
     })
   }, [crafts, query, category, effectiveSort])
 
-  const setCategory = (value) => {
+  const updateFilter = (key, value, fallback) => {
     const next = new URLSearchParams(searchParams)
-    if (value === 'all') next.delete('category')
-    else next.set('category', value)
+    if (value === fallback) next.delete(key)
+    else next.set(key, value)
     setSearchParams(next, { replace: true })
   }
 
@@ -94,8 +101,11 @@ export default function CraftDiscovery({
           Search crafts
           <input
             type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            ref={searchField}
+            defaultValue={query}
+            onChange={(event) => {
+              updateFilter('search', event.target.value, '')
+            }}
             placeholder="Name, material, region, artisan…"
           />
         </label>
@@ -103,7 +113,9 @@ export default function CraftDiscovery({
           Category
           <select
             value={category}
-            onChange={(event) => setCategory(event.target.value)}
+            onChange={(event) =>
+              updateFilter('category', event.target.value, 'all')
+            }
           >
             <option value="all">All categories</option>
             {categories.map((item) => (
@@ -117,7 +129,9 @@ export default function CraftDiscovery({
           Sort by
           <select
             value={effectiveSort}
-            onChange={(event) => setSort(event.target.value)}
+            onChange={(event) =>
+              updateFilter('sort', event.target.value, 'featured')
+            }
           >
             <option value="featured">Featured order</option>
             <option value="name-asc">Name: A to Z</option>
