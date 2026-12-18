@@ -38,11 +38,26 @@ export async function gemini(payload, env = process.env) {
     })
   return (await response.json()).candidates?.[0]?.content?.parts?.[0]?.text
 }
+import { sampleCrafts } from './src/features/crafts/sampleData.js'
+
+const catalog = sampleCrafts.map(({id, title, category, material, region}) =>
+  ({id, title, category, material, region}))
+
 export function createApi(provider = gemini) {
   const app = express(),
     limits = new Map(),
     cache = new Map()
   app.disable('x-powered-by')
+  app.get('/api/crafts', (req, res) => {
+    const { q = '' } = req.query
+    if (typeof q !== 'string' || q.length > 80) {
+      return res.status(400).json({ error: 'invalid_query' })
+    }
+    const term = q.trim().toLowerCase()
+    res.json(catalog.filter(({ title, category, material, region }) =>
+      [title, category, material, region].some(field => field?.toLowerCase().includes(term)),
+    ))
+  })
   app.use(express.json({ limit: '48kb' }))
   app.post('/api/story', async (req, res) => {
     const { action, story, language, context = '' } = req.body || {}
