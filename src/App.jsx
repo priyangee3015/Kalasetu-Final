@@ -15,6 +15,8 @@ import Layout from './components/Layout'
 const ProfileFormPage = lazy(() => import('./pages/ProfileFormPage'))
 const OpportunityFormPage = lazy(() => import('./pages/OpportunityFormPage'))
 const UserPanel = lazy(() => import('./pages/UserPanel'))
+const CraftAtlas = lazy(() => import('./pages/CraftAtlas'))
+const Listings = lazy(() => import('./components/CraftDiscovery'))
 const DiscoverPage = lazy(() => import('./pages/DiscoverPage'))
 import RequireRole from './components/RequireRole'
 const RateFreelancerPage = lazy(() => import('./pages/RateFreelancerPage'))
@@ -173,7 +175,10 @@ export default function App() {
             </RequireRole>
           }
         />
-        <Route path="/discover" element={<DiscoverPage />} />
+        <Route path="/discover" element={<DiscoverPage />}>
+          <Route index element={<Listings heading="Browse craft listings" description="Use search, category, and sort together to refine the collection." />} />
+          <Route path="atlas" element={<CraftAtlas />} />
+        </Route>
         <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/crafts/:id" element={<CraftDetailsPage />} />
         <Route
